@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retainiq-analytics"
+version = "1.0.0"
+description = "SQL-first SaaS cohort retention, MRR waterfall, funnel conversion, and churn analytics engine with interactive BI dashboard."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Vishesh Dagar", email = "vishudagar995@gmail.com"}]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

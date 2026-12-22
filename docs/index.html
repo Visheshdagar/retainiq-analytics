@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetainIQ Analytics — SaaS Revenue &amp; Cohort BI Dashboard</title>
+  <meta name="description" content="Interactive B2B SaaS executive BI dashboard powered by SQL CTEs, window functions, cohort retention heatmaps, and churn anomaly detection." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>RetainIQ Analytics</span>
+        <span class="pill">Live BI Demo</span>
+      </div>
+      <nav class="nav-links">
+        <a href="https://github.com/Visheshdagar/retainiq-analytics" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://visheshdagar.github.io" target="_blank" rel="noopener">Portfolio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-stack">
+    <section class="hero">
+      <h1>SaaS Revenue, Cohort &amp; Retention Intelligence</h1>
+      <p class="subtitle">
+        Executive analytics layer computed via <strong>SQLite CTEs &amp; window functions</strong> (<code>LAG</code>, cohort indexing, funnel attribution)
+        and Z-score churn anomaly detection on a reproducible synthetic B2B SaaS warehouse.
+      </p>
+      <div id="kpi-grid" class="kpi-grid"></div>
+    </section>
+
+    <section id="anomaly-banner" class="anomaly-banner" hidden></section>
+
+    <section class="charts-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>MRR Growth &amp; Ending Revenue</h2>
+          <span class="badge badge-accent">12-Month Trend</span>
+        </div>
+        <div class="chart-box"><canvas id="mrrChart"></canvas></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Monthly MRR Waterfall Components</h2>
+          <span class="badge badge-muted">New / Expansion / Churn</span>
+        </div>
+        <div class="chart-box"><canvas id="waterfallChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="charts-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>Onboarding-to-Paid Funnel</h2>
+          <span class="badge badge-muted">Step &amp; Overall Conversion</span>
+        </div>
+        <div id="funnel-bars" class="funnel-bars"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Churn &amp; LTV by Segment</h2>
+          <select id="dimension-select" aria-label="Segment dimension">
+            <option value="channel">Acquisition Channel</option>
+            <option value="initial_plan">Initial Plan</option>
+            <option value="region">Region</option>
+            <option value="segment">Customer Segment</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Segment</th>
+                <th>Paid</th>
+                <th>Churn %</th>
+                <th>Avg LTV</th>
+                <th>Revenue</th>
+              </tr>
+            </thead>
+            <tbody id="segment-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Paid Customer Cohort Retention Matrix (%)</h2>
+        <span class="badge badge-muted">Month 0 → Month 11</span>
+      </div>
+      <div class="table-wrap">
+        <table id="cohort-table" class="cohort-table"></table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Key SQL Pattern Highlights</h2>
+        <a href="https://github.com/Visheshdagar/retainiq-analytics/blob/main/sql/analytics_queries.sql" target="_blank" rel="noopener">View full SQL →</a>
+      </div>
+      <div class="sql-notes">
+        <div class="note-box">
+          <h3>NRR Waterfall</h3>
+          <p>Uses <code>LAG(mrr) OVER (PARTITION BY customer_id ORDER BY month)</code> to classify new, expansion, contraction, and churned revenue accurately.</p>
+        </div>
+        <div class="note-box">
+          <h3>Cohort Retention</h3>
+          <p>Computes integer month-index offsets against each paid customer's signup cohort to render retention curves without calendar drift.</p>
+        </div>
+        <div class="note-box">
+          <h3>Anomaly Detection</h3>
+          <p>Applies Z-score thresholding across monthly logo churn rates to flag unexpected retention regressions automatically.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    Built by <a href="https://visheshdagar.github.io" target="_blank" rel="noopener">Vishesh Dagar</a> ·
+    Synthetic SaaS warehouse generated deterministically (<code>seed=42</code>) ·
+    <a href="https://github.com/Visheshdagar/retainiq-analytics" target="_blank" rel="noopener">Source &amp; FastAPI Backend</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
